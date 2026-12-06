@@ -1,0 +1,19 @@
+# Environment and secret files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python / Django artifacts
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.venv/
+venv/
+
+# Node / OS / logs
+node_modules/
+.DS_Store
+*.log
