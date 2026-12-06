@@ -27,10 +27,6 @@ I built this project to practice wiring all three pillars of observability toget
 
 ## System Architecture
 
-> Save the architecture diagram image in `assets/screenshots/architecture.png` (or update the path below) to display it alongside the native GitHub Mermaid diagram.
-
-![Observability Stack Architecture](assets/screenshots/architecture.png)
-
 ```mermaid
 flowchart LR
     subgraph Sources["Data Sources"]
@@ -79,7 +75,7 @@ flowchart LR
 ```text
 Observability-for-devops/
 ├── alertmanager/           # Alertmanager routing configuration
-├── assets/
+├── assests/
 │   └── screenshots/        # Verified UI, trace-to-log, and alert screenshots
 ├── grafana/
 │   └── provisioning/
@@ -138,28 +134,34 @@ chmod +x scripts/traffic.sh
 ## Screenshots & Live Verification
 
 ### 1. Provisioned Start Here Dashboard
-All dashboards and data sources load automatically on startup—no manual UI imports needed.
-![Grafana Start Here Dashboard](assets/screenshots/01-start-here.png)
+All dashboards and data sources load automatically on startup, with no manual UI imports needed.
+
+![Grafana Start Here Dashboard](assests/screenshots/01-start-here.png)
 
 ### 2. Application RED Metrics (Rate, Errors, Duration)
 Tracks live request rate, HTTP error percentage, and p95 latency for `notes-app` using PromQL histograms.
-![Notes App RED Dashboard](assets/screenshots/02-notes-app-red.png)
+
+![Notes App RED Dashboard](assests/screenshots/02-notes-app-red.png)
 
 ### 3. Trace-to-Logs Correlation (Tempo → Loki)
 Clicking **Logs for this trace** on a Tempo span opens Loki in split-screen and filters by `trace_id`, pinpointing the exact Python file, function, and line number.
-![Trace to Logs Correlation](assets/screenshots/03-trace-to-logs.png)
+
+![Trace to Logs Correlation](assests/screenshots/03-trace-to-logs.png)
 
 ### 4. Centralized Application Logs (Loki)
 Querying structured application logs with LogQL (`{service_name="notes-app"}`).
-![Loki Logs](assets/screenshots/04-logs.png)
+
+![Loki Logs](assests/screenshots/04-logs.png)
 
 ### 5. OpenTelemetry Collector Health
 Monitors OTLP ingestion, batching, and export throughput across all three telemetry pipelines.
-![OTel Collector Dashboard](assets/screenshots/05-otel-collector.png)
+
+![OTel Collector Dashboard](assests/screenshots/05-otel-collector.png)
 
 ### 6. Alerting in Action
 Tested end-to-end by injecting error traffic (`./scripts/traffic.sh errors 150`) and host CPU load (`stress-ng`) to verify `Normal → Pending → Firing` transitions and SMTP email delivery.
-![Alerting Verification](assets/screenshots/06-alert.png)
+
+![Alerting Verification](assests/screenshots/06-alert.png)
 
 ---
 
@@ -188,7 +190,3 @@ Stop all containers and remove local volumes:
 ```bash
 docker compose down -v
 ```
-
----
-
-
